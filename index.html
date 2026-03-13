@@ -1,0 +1,71 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmartBank</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="loginPage" class="card">
+  <h2>SmartBank Login</h2>
+  <input id="username" placeholder="Username">
+  <input id="password" type="password" placeholder="Password">
+  <button onclick="login()">Login</button>
+</div>
+
+<div id="dashboard" class="hidden">
+  <div class="card">
+    <h2>SmartBank</h2>
+    <p><b>Balance:</b> ₦<span id="balance">50000</span></p>
+
+    <div class="menu">
+      <button onclick="showSection('transfer')">Transfer</button>
+      <button onclick="showSection('airtime')">Buy Airtime</button>
+      <button onclick="showSection('data')">Buy Data</button>
+      <button onclick="showSection('history')">Transaction History</button>
+    </div>
+
+    <div id="transfer" class="section hidden">
+      <h3>Transfer Money</h3>
+      <input id="recipient" placeholder="Recipient Name">
+      <input id="amount" type="number" placeholder="Amount">
+      <button onclick="transferMoney()">Send</button>
+    </div>
+
+    <div id="airtime" class="section hidden">
+      <h3>Buy Airtime</h3>
+      <input id="airtimeNumber" placeholder="Phone Number">
+      <input id="airtimeAmount" type="number" placeholder="Amount">
+      <button onclick="buyAirtime(qlq0">Buy</button>
+    </div>
+
+    <div id="data" class="section hidden">
+      <h3>Buy Data</h3>
+      <select id="dataPlan">
+        <option value="1000">1GB - ₦1000</option>
+        <option value="2000">2GB - ₦2000</option>
+        <option value="3500">5GB - ₦3500</option>
+      </select>
+      <button onclick="buyData()">Buy</button>
+    </div>
+
+    <div id="history" class="section hidden">
+      <h3>Transaction History</h3>
+      <ul id="historyList"></ul>
+    </div>
+  </div>
+</div>
+
+<div id="receiptPage" class="card hidden">
+  <h3>Transaction Receipt 🧾</h3>
+  <p id="receiptText"></p>
+  <button onclick="goBack()">Back to Dashboard</button>
+</div>
+
+<script src="app.js"></script>
+
+</body>
+</html>
